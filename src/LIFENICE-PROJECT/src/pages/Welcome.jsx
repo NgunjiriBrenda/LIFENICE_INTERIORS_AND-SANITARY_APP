@@ -12,42 +12,60 @@ export default function Welcome() {
     >
       <div className="absolute inset-0 bg-black/40"></div>
 
-      <div className="absolute left-6 top-6 z-10 rounded-lg bg-white/90 p-2">
+      <div className="absolute left-1 top-1 z-10 ">
         <img
           src={lifeniceLogo}
           alt="LifeNice Interiors and Sanitary"
-          className="h-16 w-auto object-contain"
+          className="h-24 w-auto object-contain md:h-28"
         />
       </div>
 
-      <section className="relative z-10 mx-5 max-w-3xl text-center text-white">
-        <p className="mb-10  text-5xl font-semibold uppercase tracking-[0.3em] text-amber-200">
-          Welcome to LifeNice Interiors and Sanitary
-        </p>
+      
+<section className="relative z-10 mx-6 max-w-3xl text-center text-white">
 
-        <h1 className="text-sm font-bold leading-tight md:text-7xl">
-          Beautiful Spaces.
-          <span className="block text-amber-200">Better Living.</span>
-        </h1>
+  
+<div className="mb-10 text-center">
+  <p className="mb-4 text-lg font-semibold uppercase tracking-[0.5em] text-white md:text-2xl">
+    Welcome to
+  </p>
 
-        <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-stone-100 md:text-lg">
-          Discover thoughtfully selected interior finishes, elegant bathroom
-          essentials and beautiful designs that transform ordinary spaces into
-          extraordinary living experiences.
-        </p>
+  <h1 className="font-serif font-bold uppercase">
+    <span className="block text-7xl leading-none tracking-wide text-[#FACC15] md:text-9xl">
+      LifeNice
+    </span>
 
-        <Link
-          to="/home"
-          className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#701F32] px-9 py-4 font-semibold text-white shadow-xl transition duration-300 hover:bg-[#8A2B42] hover:shadow-2xl"
-        >
-          Explore LifeNice
-          <span>→</span>
-        </Link>
+    <span className="mt-4 block text-2xl tracking-[0.15em] text-[#FACC15] md:text-4xl">
+      Interiors and Sanitary
+    </span>
+  </h1>
+</div>
 
-        <p className="mt-10 text-xs uppercase tracking-[0.2em] text-stone-200">
-          Premium Quality · Modern Designs · Beautiful Living
-        </p>
-      </section>
+
+  <h2 className="text-3xl font-semibold leading-tight md:text-5xl">
+    Beautiful Spaces.
+    <span className="block text-[#174A8B]">
+      Better Living.
+    </span>
+  </h2>
+
+  {/* Description */}
+  <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-stone-100 md:text-lg">
+    Discover thoughtfully selected interior finishes,
+    elegant bathroom essentials and beautiful designs
+    that transform ordinary spaces into extraordinary
+    living experiences.
+  </p>
+
+  {/* Explore button */}
+  <Link
+    to="/home"
+    className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#701F32] px-9 py-4 font-semibold text-white shadow-xl transition duration-300 hover:bg-[#8A2B42] hover:shadow-2xl"
+  >
+    Explore LifeNice →
+  </Link>
+
+</section>
+
     </main>
   );
 }
