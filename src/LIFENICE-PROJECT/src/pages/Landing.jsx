@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import lifeniceLogo from "../assets/LifeNice.jpeg";
+import {Menu} from "lucide-react";
+import Sidebar from "../components/Sidebar";
 
 const categories = [
   {
@@ -66,6 +68,7 @@ const bigImage = (url) =>
 
 export default function Landing() {
   const [selected, setSelected] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Close the popup with the Esc key
   useEffect(() => {
@@ -86,10 +89,22 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
-      {/* Header */}
+      <Sidebar
+        isOpen={isSidebarOpen}
+        closeSidebar={() => setIsSidebarOpen(false)}
+
+      />
+     
       <header className="sticky top-0 z-40 bg-[#F3E8DC] shadow-md">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
-          <Link to="/" className="flex items-center">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            aria-label="Open menu"
+            className="rounded-lg p-2 text-[#701F32] transition hover:bg-white/60"
+            >
+              <Menu size={28} />
+          </button>
+          <Link to="home" className="flex items-center">
             <img
               src={lifeniceLogo}
               alt="LifeNice Interiors and Sanitary logo"
@@ -98,7 +113,7 @@ export default function Landing() {
           </Link>
 
           <div className="flex items-center gap-1 md:gap-3">
-            <Link to="/" className={navLink}>
+            <Link to="home" className={navLink}>
               Home
             </Link>
             <Link to="/contact" className={navLink}>

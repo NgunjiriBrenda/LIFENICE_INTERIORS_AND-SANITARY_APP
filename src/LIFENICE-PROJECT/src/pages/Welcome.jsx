@@ -48,7 +48,7 @@ export default function Welcome() {
     </span>
   </h2>
 
-  {/* Description */}
+
   <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-stone-100 md:text-lg">
     Discover thoughtfully selected interior finishes,
     elegant bathroom essentials and beautiful designs
@@ -56,12 +56,13 @@ export default function Welcome() {
     living experiences.
   </p>
 
-  {/* Explore button */}
+
   <Link
     to="/home"
-    className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#701F32] px-9 py-4 font-semibold text-white shadow-xl transition duration-300 hover:bg-[#8A2B42] hover:shadow-2xl"
-  >
-    Explore LifeNice →
+    className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#701F32] px-9 py-4 font-semibold hover:-translate-y-1 hover:bg-[#872363]hover:shadow-xl text-white shadow-xl transition duration-300 hover:bg-[#8A2B42] hover:shadow-2xl">
+  
+    Explore LifeNice
+    <span></span>
   </Link>
 
 </section>
