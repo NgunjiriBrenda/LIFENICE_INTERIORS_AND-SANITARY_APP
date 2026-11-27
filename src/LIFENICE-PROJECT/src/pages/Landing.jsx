@@ -1,5 +1,6 @@
-import lifeniceLogo from "../assets/LifeNice.jpeg";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import lifeniceLogo from "../assets/LifeNice.jpeg";
 
 const categories = [
   {
@@ -11,66 +12,108 @@ const categories = [
   {
     name: "Wall Panels",
     description: "Stylish panels for beautiful interiors",
-    image:"https://images.unsplash.com/photo-1701422522371-d2cc964a708e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    image:
+      "https://images.unsplash.com/photo-1701422522371-d2cc964a708e?w=500&auto=format&fit=crop&q=60",
   },
   {
     name: "Marble Sheets",
     description: "Lightweight decorative panels",
-    image:"https://images.unsplash.com/photo-1780118131594-cd122dbc157b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image:
+      "https://images.unsplash.com/photo-1780118131594-cd122dbc157b?w=500&auto=format&fit=crop&q=60",
   },
   {
-    name: "vanities",
-    description: "Decorative wall panels",
-    image:"https://images.unsplash.com/photo-1782805134503-384d4308f49e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    name: "Vanities",
+    description: "Elegant bathroom vanities",
+    image: "https://images.unsplash.com/photo-1763485957127-5645e9348426?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
   {
     name: "Toilets",
-    description: "Decorative finishes for walls and ceilings",
-    image:"https://images.unsplash.com/photo-1656646523723-b660b32dbaaf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    description: "Modern toilet designs",
+    image:
+      "https://images.unsplash.com/photo-1656646523723-b660b32dbaaf?w=500&auto=format&fit=crop&q=60",
   },
   {
     name: "Sinks",
-    description: "Classic decorative wall panels",
-    image:"https://images.unsplash.com/photo-1542855368-ca6ea825bca2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-
+    description: "Stylish sinks for every bathroom",
+    image:
+      "https://images.unsplash.com/photo-1542855368-ca6ea825bca2?w=500&auto=format&fit=crop&q=60",
   },
   {
-    
-  }
+    name: "Wainscoting",
+    description: "Classic decorative wall panels",
+    image:
+      "https://i.pinimg.com/736x/fc/2b/50/fc2b502cf471f590428bbef2265e4967.jpg",
+  },
+  {
+    name: "Bathroom Organizers",
+    description: "Beautiful bathroom accessories",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNulIuG2N1HHq-j4g81RNMUUJNoRFMdREKWONBMQsZ7w&s",
+  },
+  {
+    name: "Piano showers",
+    description: "Elegant showers with a piano design",
+    image:
+      "https://tungsten.co.ke/wp-content/uploads/2025/05/piano-shower-7.jpg",
+  },
 ];
 
+const navLink =
+  "rounded-lg px-4 py-3 font-medium text-stone-700 transition-all duration-300 hover:bg-[#701F32] hover:text-white hover:shadow-md";
+
+const bigImage = (url) =>
+  url.startsWith("http") ? url.replace(/w=\d+/, "w=1200") : url;
+
 export default function Landing() {
+  const [selected, setSelected] = useState(null);
+
+  // Close the popup with the Esc key
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Stop the page scrolling behind the popup
+  useEffect(() => {
+    document.body.style.overflow = selected ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selected]);
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
-   
-      <header className="border-b border-stone-200 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <Link to="/" className="flex items-center">
-  <img
-    src={lifeniceLogo}
-    alt="LifeNice Interiors and Sanitary logo"
-    className="h-24 w-auto object-contain"
-  />
-        </Link>
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#F3E8DC] shadow-md">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+          <Link to="/" className="flex items-center">
+            <img
+              src={lifeniceLogo}
+              alt="LifeNice Interiors and Sanitary logo"
+              className="h-16 w-auto object-contain"
+            />
+          </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
-            <Link to="/" className="hover:text-amber-800">
+          <div className="flex items-center gap-1 md:gap-3">
+            <Link to="/" className={navLink}>
               Home
             </Link>
-            <Link to="/products" className="hover:text-amber-800">
-              Products
+            <Link to="/contact" className={navLink}>
+              Contact
             </Link>
-            <Link to="/login" className="hover:text-amber-800">
+            <Link to="/login" className={navLink}>
               Login
             </Link>
+            <Link
+              to="/products"
+              className="rounded-full bg-amber-900 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#701F32] hover:shadow-lg"
+            >
+              Shop now
+            </Link>
           </div>
-
-          <Link
-            to="/products"
-            className="rounded-full bg-amber-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-800"
-          >
-            Shop now
-          </Link>
         </nav>
       </header>
 
@@ -78,8 +121,8 @@ export default function Landing() {
         {/* Hero Section */}
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-amber-800">
-              Thoughtful spaces. Beautiful living.
+            <p className="mb-6 text-lg font-semibold lowercase tracking-[0.3em] text-amber-800">
+              Quality Products. Beautiful Spaces.
             </p>
 
             <h1 className="max-w-xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">
@@ -124,12 +167,8 @@ export default function Landing() {
             />
 
             <div className="absolute -bottom-5 left-4 rounded-2xl bg-white p-5 shadow-lg sm:left-8">
-              <p className="text-sm text-stone-500">
-                Your space, your style
-              </p>
-              <p className="mt-1 font-bold">
-                Designed for better living.
-              </p>
+              <p className="text-sm text-stone-500">Your space, your style</p>
+              <p className="mt-1 font-bold">Designed for better living.</p>
             </div>
           </div>
         </section>
@@ -142,6 +181,7 @@ export default function Landing() {
                 <p className="text-sm font-semibold uppercase tracking-widest text-amber-800">
                   Explore our collection
                 </p>
+
                 <h2 className="mt-3 text-3xl font-bold md:text-4xl">
                   Find your interior style
                 </h2>
@@ -157,33 +197,38 @@ export default function Landing() {
 
             <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {categories.map((category) => (
-                <Link
-                  to="/products"
+                <div
                   key={category.name}
                   className="group overflow-hidden rounded-2xl border border-stone-100 bg-stone-50 transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    loading="lazy"
-                    className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelected(category)}
+                    aria-label={`View ${category.name} image`}
+                    className="block w-full cursor-zoom-in overflow-hidden"
+                  >
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </button>
 
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold">
-                      {category.name}
-                    </h3>
+                  <Link to="/products" className="block p-6">
+                    <h3 className="text-xl font-bold">{category.name}</h3>
                     <p className="mt-2 text-stone-600">
                       {category.description}
                     </p>
                     <p className="mt-4 font-semibold text-amber-900">
                       Explore collection
                     </p>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -213,6 +258,37 @@ export default function Landing() {
       <footer className="bg-stone-100 px-6 py-8 text-center text-sm text-stone-600">
         © {new Date().getFullYear()} LifeNice Interiors. All rights reserved.
       </footer>
+
+      {/* Image popup */}
+      {selected && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setSelected(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setSelected(null)}
+            aria-label="Close image"
+            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl font-bold text-stone-900 hover:bg-stone-200"
+          >
+            ×
+          </button>
+
+          <div onClick={(e) => e.stopPropagation()} className="text-center">
+            <img
+              src={bigImage(selected.image)}
+              alt={selected.name}
+              referrerPolicy="no-referrer"
+              className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+            <p className="mt-4 text-lg font-semibold text-white">
+              {selected.name}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
