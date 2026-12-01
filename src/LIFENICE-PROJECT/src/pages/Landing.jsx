@@ -1,9 +1,11 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import lifeniceLogo from "../assets/LifeNice.jpeg";
-import {Menu} from "lucide-react";
+import { Menu } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 
+// Product Categories
 const categories = [
   {
     name: "SPC Flooring",
@@ -26,7 +28,8 @@ const categories = [
   {
     name: "Vanities",
     description: "Elegant bathroom vanities",
-    image: "https://images.unsplash.com/photo-1763485957127-5645e9348426?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image:
+      "https://images.unsplash.com/photo-1763485957127-5645e9348426?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
   {
     name: "Toilets",
@@ -60,9 +63,7 @@ const categories = [
   },
 ];
 
-const navLink =
-  "rounded-lg px-4 py-3 font-medium text-stone-700 transition-all duration-300 hover:bg-[#701F32] hover:text-white hover:shadow-md";
-
+// Improve image resolution for popup
 const bigImage = (url) =>
   url.startsWith("http") ? url.replace(/w=\d+/, "w=1200") : url;
 
@@ -70,18 +71,24 @@ export default function Landing() {
   const [selected, setSelected] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Close the popup with the Esc key
+  // Close popup with Escape key
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") {
+        setSelected(null);
+        setIsSidebarOpen(false);
+      }
     };
+
     window.addEventListener("keydown", onKey);
+
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Stop the page scrolling behind the popup
+  // Stop page scrolling behind popup
   useEffect(() => {
     document.body.style.overflow = selected ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -89,52 +96,84 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
+
+      {/* Customer Sidebar */}
       <Sidebar
         isOpen={isSidebarOpen}
         closeSidebar={() => setIsSidebarOpen(false)}
-
       />
-     
-      <header className="sticky top-0 z-40 bg-[#F3E8DC] shadow-md">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+
+      {/* Navbar */}
+      <header className="sticky top-0 z-40 border-b border-white/50 bg-[#F3E8DC] shadow-md">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6">
+
+          {/* Menu Button */}
           <button
             onClick={() => setIsSidebarOpen(true)}
             aria-label="Open menu"
-            className="rounded-lg p-2 text-[#701F32] transition hover:bg-white/60"
-            >
-              <Menu size={28} />
+            className="rounded-lg p-2 text-[#701F32] transition duration-300 hover:bg-white/60"
+          >
+            <Menu size={28} />
           </button>
-          <Link to="home" className="flex items-center">
+
+          {/* Logo */}
+          <Link to="/home" className="flex items-center">
             <img
               src={lifeniceLogo}
               alt="LifeNice Interiors and Sanitary logo"
-              className="h-16 w-auto object-contain"
+              className="h-20 w-auto object-contain transition-transform duration-300 hover:scale-105"
             />
           </Link>
 
-          <div className="flex items-center gap-1 md:gap-3">
-            <Link to="home" className={navLink}>
-              Home
-            </Link>
-            <Link to="/contact" className={navLink}>
-              Contact
-            </Link>
-            <Link to="/login" className={navLink}>
-              Login
-            </Link>
+          {/* Navigation Links */}
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+
+            {/* Desktop Navigation */}
+            <div className="hidden items-center gap-3 md:flex">
+
+              <Link
+                to="/home"
+                className="group relative px-3 py-2 font-medium text-stone-700 transition-colors duration-300 hover:text-[#701F32]"
+              >
+                Home
+                <span className="absolute bottom-0 left-3 h-0.5 w-0 bg-[#701F32] transition-all duration-300 group-hover:w-[calc(100%-24px)]" />
+              </Link>
+
+              <Link
+                to="/contact"
+                className="group relative px-3 py-2 font-medium text-stone-700 transition-colors duration-300 hover:text-[#701F32]"
+              >
+                Contact
+                <span className="absolute bottom-0 left-3 h-0.5 w-0 bg-[#701F32] transition-all duration-300 group-hover:w-[calc(100%-24px)]" />
+              </Link>
+
+              <Link
+                to="/login"
+                className="group relative px-3 py-2 font-medium text-stone-700 transition-colors duration-300 hover:text-[#701F32]"
+              >
+                Login
+                <span className="absolute bottom-0 left-3 h-0.5 w-0 bg-[#701F32] transition-all duration-300 group-hover:w-[calc(100%-24px)]" />
+              </Link>
+
+            </div>
+
+            {/* Shop Now Button */}
             <Link
               to="/products"
-              className="rounded-full bg-amber-900 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#701F32] hover:shadow-lg"
+              className="rounded-full bg-[#701F32] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-900 hover:shadow-lg sm:px-5 sm:py-3 sm:text-sm"
             >
-              Shop now
+              Shop Now
             </Link>
+
           </div>
         </nav>
       </header>
 
       <main>
+
         {/* Hero Section */}
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+
           <div>
             <p className="mb-6 text-lg font-semibold lowercase tracking-[0.3em] text-amber-800">
               Quality Products. Beautiful Spaces.
@@ -182,15 +221,22 @@ export default function Landing() {
             />
 
             <div className="absolute -bottom-5 left-4 rounded-2xl bg-white p-5 shadow-lg sm:left-8">
-              <p className="text-sm text-stone-500">Your space, your style</p>
-              <p className="mt-1 font-bold">Designed for better living.</p>
+              <p className="text-sm text-stone-500">
+                Your space, your style
+              </p>
+
+              <p className="mt-1 font-bold">
+                Designed for better living.
+              </p>
             </div>
           </div>
+
         </section>
 
         {/* Categories Section */}
         <section id="categories" className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-6">
+
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-widest text-amber-800">
@@ -235,10 +281,14 @@ export default function Landing() {
                   </button>
 
                   <Link to="/products" className="block p-6">
-                    <h3 className="text-xl font-bold">{category.name}</h3>
+                    <h3 className="text-xl font-bold">
+                      {category.name}
+                    </h3>
+
                     <p className="mt-2 text-stone-600">
                       {category.description}
                     </p>
+
                     <p className="mt-4 font-semibold text-amber-900">
                       Explore collection
                     </p>
@@ -246,11 +296,13 @@ export default function Landing() {
                 </div>
               ))}
             </div>
+
           </div>
         </section>
 
         {/* Call to Action */}
         <section className="bg-amber-950 px-6 py-16 text-center text-white md:py-20">
+
           <h2 className="text-3xl font-bold md:text-4xl">
             Ready to transform your space?
           </h2>
@@ -266,7 +318,9 @@ export default function Landing() {
           >
             Start exploring
           </Link>
+
         </section>
+
       </main>
 
       {/* Footer */}
@@ -274,7 +328,7 @@ export default function Landing() {
         © {new Date().getFullYear()} LifeNice Interiors. All rights reserved.
       </footer>
 
-      {/* Image popup */}
+      {/* Image Popup */}
       {selected && (
         <div
           role="dialog"
@@ -291,19 +345,24 @@ export default function Landing() {
             ×
           </button>
 
-          <div onClick={(e) => e.stopPropagation()} className="text-center">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="text-center"
+          >
             <img
               src={bigImage(selected.image)}
               alt={selected.name}
               referrerPolicy="no-referrer"
               className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl"
             />
+
             <p className="mt-4 text-lg font-semibold text-white">
               {selected.name}
             </p>
           </div>
         </div>
       )}
+
     </div>
   );
 }

@@ -1,6 +1,14 @@
 
 import { Link, useLocation } from "react-router-dom";
-import { X, Home, ShoppingBag, LayoutGrid, ClipboardList, Info, Phone,} from "lucide-react";
+import {
+  X,
+  Home,
+  ShoppingBag,
+  LayoutGrid,
+  ClipboardList,
+  Info,
+  Phone,
+} from "lucide-react";
 
 function Sidebar({ isOpen, closeSidebar }) {
   const location = useLocation();
@@ -16,46 +24,48 @@ function Sidebar({ isOpen, closeSidebar }) {
 
   return (
     <>
-     
+  
       <div
         onClick={closeSidebar}
+        aria-hidden={!isOpen}
         className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 ${
-          isOpen ? "opacity-100 visible" : "opacity-0 invisible"
+          isOpen
+            ? "opacity-100 visible"
+            : "opacity-0 invisible pointer-events-none"
         }`}
       />
 
-    
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-full w-72 flex-col bg-[#5bb8ab] p-6 shadow-2xl transition-transform duration-300 ${
+        aria-hidden={!isOpen}
+        className={`fixed left-0 top-0 z-50 flex h-dvh w-[85vw] max-w-72 flex-col overflow-y-auto bg-[#5bb8ab] p-6 shadow-2xl transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-    
-       <div className="mb-10 flex items-center justify-between">
-  <div>
-    <h2 className="text-2xl font-bold tracking-wide text-[#174A8B]">
-      LifeNice
-    </h2>
-    <p className="text-sm font-medium tracking-wider text-[#701F32]">
-      INTERIORS
-    </p>
-  </div>
+        {/* Header */}
+        <div className="mb-10 flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-bold tracking-wide text-[#174A8B]">
+              LifeNice
+            </h2>
 
-  <button
-    onClick={closeSidebar}
-    aria-label="Close menu"
-    className="rounded-lg p-2 transition hover:bg-white/40"
-  >
-    <X size={26} className="text-[#701F32]" />
-  </button>
-   </div>
-        
+            <p className="text-sm font-medium tracking-wider text-[#701F32]">
+              INTERIORS
+            </p>
+          </div>
 
-       
+          <button
+            onClick={closeSidebar}
+            aria-label="Close menu"
+            className="rounded-lg p-2 transition hover:bg-white/40"
+          >
+            <X size={26} className="text-[#701F32]" />
+          </button>
+        </div>
+
+        {/* Navigation */}
         <nav className="space-y-3">
           {menuItems.map((item) => {
             const Icon = item.icon;
-
             const isActive = location.pathname === item.path;
 
             return (
