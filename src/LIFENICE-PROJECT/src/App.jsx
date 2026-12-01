@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Welcome from "./pages/Welcome";
 import Landing from "./pages/Landing";
+import Products from "./pages/Products";
 
 function ComingSoon({ page }) {
   return (
@@ -23,7 +24,7 @@ export default function App() {
         <Route path="/" element={<Welcome />} />
         <Route path="/home" element={<Landing />} />
 
-        <Route path="/products" element={<ComingSoon page="Products" />} />
+        <Route path="/products" element={<Products />} />
         <Route path="/login" element={<ComingSoon page="Login" />} />
         <Route path="/sign-up" element={<ComingSoon page="Sign Up" />} />
         <Route path="/product/:id" element={<ComingSoon page="Product Details" />} />
